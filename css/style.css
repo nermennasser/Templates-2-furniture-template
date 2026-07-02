@@ -1,0 +1,799 @@
+/* .varela-round-regular {
+  font-family: "Varela Round", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+} */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family:"PT Sans", sans-serif ;
+}
+
+
+:root{
+    --mainColor:#7b5244;
+    --subColor:#333;
+}
+a{
+    text-decoration: none;
+}
+
+.container{
+    width: 80%;
+    margin: auto;
+}
+.list-unstyied{
+    list-style: none;
+}
+.mg-bottom{
+    margin-bottom: 35px;
+}
+.mg-top{
+     margin-top: 50px;
+}
+/* .................header */
+header{
+    padding: 30px 0;
+}
+header .header-content{
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+}
+header .header-content img{
+flex: 1;
+max-width: 170px;
+}
+header .header-content nav{
+    flex:3;
+    text-align:right;
+
+}
+header .header-content .login{
+ flex: 1;
+ text-align: right;
+}
+.header-content ul li{
+    display: inline-block;
+}
+.header-content ul li ,.header-content ul li  a{
+    color:var(--subColor);
+}
+/* effect border when hover link in navbar */
+/* create element before and after */
+.header-content nav ul li .link-item::before ,
+.header-content nav ul li .link-item::after
+{
+    content: "";
+    position: absolute;
+    border-color: var(--mainColor);
+    border-style: solid;
+    top:0;
+    left: 0;
+    transition: transform 0.2s;
+}
+.header-content nav ul li .link-item::before {
+        border-width: 0 2px;
+        width: 98%;
+        height: 100%;
+        transform: scale3d(1,0,1);
+
+}
+.header-content nav ul li .link-item:hover::before{
+transform: scale3d(1,1,1);
+ 
+}
+.header-content nav ul li .link-item::after{
+    border-width: 2px 0px;
+    width: 100%;
+    height: 95%;
+    transform: scale3d(0,1,1);
+    transform-origin: left;
+}
+.header-content nav ul li .link-item:hover::after{
+  transition-delay: 0.1s;
+  transform: scale3d(1,1,1);
+}
+/*............................. end effect ...........................*/
+
+/* .............. */
+.header-content nav ul li .link-item{
+    padding: 10px 20px;
+ display: block; 
+    font-weight: bold;
+    position: relative;
+}
+
+.header-content .login ul li{ 
+ padding: 10px 5px;
+    font-weight: bold;
+
+}
+
+/* ....... create number is above cart shopping */
+.header-content .login ul li:last-child i{
+    position: relative;
+    margin-right: 5px;
+}
+.header-content .login ul li:last-child i::after{
+    position: absolute;
+    content: "2";
+   font-size: 10px;
+   padding: 2px ;
+   text-align: center;
+   border-radius: 50%; 
+    color: white;
+    background: var(--mainColor);
+    top: -17px;
+    right: -6px;
+}
+/*................... dropdown ..................... */
+.dropdown{
+    position: relative;
+   
+}
+.dropdown-menu{
+    position: absolute;
+     width:600px ;
+    border: 1px solid var(--mainColor);
+    margin-top: 5px;
+    padding: 15px;
+    background: #fff;
+    display: flex;
+    transform:scale(0);
+    visibility: hidden;
+    transition: transform 0.2s  visibility 0.2s;
+    opacity: 0;
+
+
+}
+.dropdown:hover .dropdown-menu{
+        transform: scale(1);
+        visibility: visible;
+        opacity: 1;
+        z-index: 5;
+}
+ .dropdown-menu ul {
+    text-align: left;
+    flex: 1;
+ }
+ .dropdown-menu ul li{
+    display: block;
+     margin-bottom: 5px;
+     
+ }
+
+ .dropdown-menu ul li:first-child a{
+        border-bottom:  1px dotted var(--mainColor);
+} 
+
+
+/* .................. */
+/* end header  */
+
+/* slider */
+
+
+/* Next & previous buttons */
+ .slide-content{
+    position: relative;
+}
+.slide-content img{
+    width:100%;
+} 
+
+
+
+.prev , .next{
+    position: absolute;
+    top: 45%;
+    font-size: 35px;
+    color: #fff;
+    padding: 5px 10px;
+    background: var(--subColor);
+    text-align: center;
+    margin: auto;
+    opacity: 0.4;
+    visibility: hidden;
+    border-radius: 5px;
+     transition: transform 0.2s  opacity 0.2s visibility 0.2s ;
+    
+    }
+.prev {
+    left:0;
+}
+.next{
+    right:0;
+}
+.prev:hover , .next:hover{
+
+    opacity: 0.8;
+}
+
+/* ...........dot div.......... */
+.dotes-div{
+    width: 100%;
+    text-align: center;
+    position: absolute; 
+    bottom: 10px; 
+
+}
+
+.dotes-div .dot{
+    
+    background-color:var(--subColor); ;
+    height: 15px;
+    width: 15px;
+    display: inline-block;
+    border: 1px solid var(--mainColor);; 
+    border-radius: 50%; 
+    visibility: hidden;
+    transition: transform 0.2s  visibility 0.2s;
+
+}
+.dotes-div .active{
+       background-color:#fff ; 
+}
+.dotes-div .dot:hover{
+        background-color:#fff;
+        opacity: 0.5;
+
+}
+.dotes-div .active:hover{
+       opacity: 1;
+
+
+}
+.slide-content:hover .dotes-div .dot{
+    visibility: visible;
+}
+.slide-content:hover  .prev , .slide-content:hover .next{
+     visibility: visible;
+   
+}
+/* ............end Slideshow container -->................. */
+
+.category-section{
+text-align: center;
+position: relative;
+padding-bottom: 40px;
+}
+ section .section-header{
+    margin: auto;
+
+}
+  section .section-header .section-title{
+color: var(--subColor);
+letter-spacing: 3px;
+text-align: center;
+/* font-size: 30px; */
+
+}
+ section .section-header .line{
+    display: block;
+    margin:   10px auto;
+    width: 80px;
+    padding: 1px;
+ background-color: var(--mainColor);
+}
+.category-items{
+
+ display: grid;
+ grid-template-columns:repeat(4,1fr);
+ grid-gap:10px;
+ 
+}
+.category-items .category-item{
+text-align: left;
+position: relative;
+}
+.category-item img{
+    width: 100%;
+    margin-bottom: 25px;
+}
+.category-item .sub-title{
+
+color: grey; 
+font-weight: normal;
+}
+.category-item .icon{
+    width: 30px;
+    height: 30px;
+    background: var(--mainColor);
+    color: #fff;
+    text-align: center;
+    display: block;
+    line-height: 30px;
+    position: absolute;
+    bottom:0;
+    right: 0;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+.category-item:hover .icon{
+ visibility: visible;
+    opacity: 1;
+}
+.category-section   .dotes-div {
+top: 100%;
+}
+.category-section  .dotes-div .dot{
+    visibility: visible;
+    opacity: 1;
+    
+}
+/* ................................... */
+/* discount */
+.discount-section{
+/* display: flex; */
+ display: grid;
+grid-template-columns: repeat(4,1fr); 
+margin-bottom: 50px;
+}
+.discount-description{
+    /* flex: 2; */
+    grid-column: 1/3;
+    background: #f7f3ef;
+    padding: 30px;
+    position: relative;
+}
+.discount-description .top{
+    position: relative;
+    padding-left: 50px;
+    padding-bottom: 20px;
+}
+.discount-description .top .icon{
+    position: absolute;
+    top: 0;
+    left: 5px;
+    font-size: 40px;
+    color: var(--mainColor);
+
+}
+.discount-description .top .discount-title{
+
+}
+.discount-description .discount-dec-paragraph{
+line-height: 1.7;
+}
+.discount-description .bolites-content , .description-item .bolites-content {
+    /* text-align: right; */
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+}
+.discount-description .bolites-content .bolites ,.description-item .bolites-content .bolites{
+    display: inline-block;
+    width: 50px;
+    height: 2px;
+    margin-left: 5px;
+    background: var(--mainColor);
+
+}
+.discount-item{
+    /* flex: 1; */
+    height: 300px;
+    position: relative;
+    margin-left: 20px;
+    transition:  transform 0.4s;
+}
+.discount-item:hover{
+    transform: scale(1.02);
+}
+.discount-item:nth-child(2){
+    background-image: url(../images/cms-banner-1.jpg);
+    background-size: cover;
+
+}
+.discount-item:nth-child(3){
+    background-image: url(../images/cms-banner-2.jpg);
+    background-size: cover;
+}
+.discount-item .discount-info{
+    position: absolute;
+    top:30px;
+    left: 20px;
+
+}
+.discount-item .discount-info h3{
+    color: var(--mainColor);
+    font-weight: normal;
+}
+.discount-item .discount-info h2{
+font-size: 20px;}
+
+/* image sprites css */
+.sprites{
+    display: flex;
+    
+}
+.sprites .sprite-item{
+    flex:1;
+    text-align: center;
+    border-right: 1px solid var(--subColor);
+}
+.sprites .sprite-item:last-child{
+    border-right: none;
+}
+.sprite-icon {
+    background-image: url(../images/service-icon.png);
+    height: 50px;
+    background-repeat: no-repeat;
+      transition: all 0.5s; 
+
+
+}
+.sprite-icon-1{
+  background-position: center 5px; 
+}
+ .sprite-item:hover .sprite-icon-1{
+  background-position: center -90px;  
+} 
+.sprite-icon-2{
+  background-position: center -180px;  
+}
+ .sprite-item:hover .sprite-icon-2{
+  background-position: center -270px;  
+} 
+.sprite-icon-3{
+  background-position: center -367px;  
+}
+ .sprite-item:hover .sprite-icon-3{
+  background-position: center -450px;  
+} 
+.sprite-icon-4{
+  background-position: center -551px;  
+}
+ .sprite-item:hover .sprite-icon-4{
+  background-position: center -640px;  
+}
+.sprite-icon-5{
+  background-position: center -735px;  
+}
+ .sprite-item:hover .sprite-icon-5{
+  background-position: center -830px;  
+}
+.sprite-info h3{
+font-size: 20px;
+text-transform:capitalize;
+;
+}
+.sprite-info span{
+    color: grey;
+}
+/* .............................. */
+/* .................products................ */
+
+.list-products{
+    display: flex;
+    justify-content: center;
+}
+.list-products li{
+    font-size: 20px;
+    margin:15px 20px;
+    color: var(--mainColor);
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: capitalize;
+}
+
+.products-items{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+   gap:30px;
+}
+.product-item{
+margin-top: 15px ;
+}
+
+.product-img{
+    position: relative;
+      height:300px;
+    /* width: 100%;  */
+   
+  }
+.product-img img{
+   width: 100%;
+    height: 100%;
+}
+.product-overlay{
+    width: 100%;
+     height: 100%;
+position: absolute;
+top:0;
+left: 0;
+transform: scalex(0);
+transition: transform 0.2s;
+}
+.product-overlay ul{
+    position: absolute;
+    top:50%;
+    left:45%;
+    transform: translate(-45%,-50%);
+}
+.product-overlay ul li{
+    display: inline-block;
+    background: var(--mainColor);
+    text-align: center;
+    width: 35px;
+    height: 35px;
+    line-height: 35px;
+    color: #fff;
+}
+.product-item:hover .product-overlay{
+    transform: scaleX(1);
+}
+.product-info i{
+    color: gray;
+    margin-top: 10px;
+}
+.product-info .yellow-color{
+    color: yellow;
+}
+.product-info span{
+    display: block;
+    margin: 5px 0;
+
+}
+.product-info :last-child{
+font-weight: bold;
+}
+/* ......description-section  */
+.description-section{
+    height: auto;
+}
+.description-section .items{
+    display: flex;
+    height: 260px;
+}
+.items .vedio-item{
+    flex: 1;
+    width: 100%;
+    height: 100%;
+   background: #18191a3b;
+
+}
+.items .vedio-item video{
+    width: 100%;
+    height: 100%;
+}
+.items .description-item{
+    flex: 3;
+    position: relative;
+    margin-left: 30px;
+        background: #f7f3ef;
+        padding: 10px 35px 30px ;
+        border: 1px solid  #f7f3ef;
+
+}
+.items .description-item span{
+    display: block;
+    color: var(--mainColor);
+        font-weight: bold;
+
+}
+.items .description-item span:nth-child(1){
+    font-size: 35px;
+}
+.items .description-item span:nth-child(2){
+    font-size: 12px;
+}
+.items .description-item h3{
+    text-align: left;
+    padding-top: 20px;
+    padding-left: 80px;
+    text-transform: capitalize;
+    letter-spacing: 1px;
+}
+.items .description-item p{
+    margin-top: 50px;
+    letter-spacing: 1px;
+    line-height: 30px;
+}
+.date-top{
+    position: absolute;
+    top: 25px;
+
+}
+ 
+
+
+
+/* scroll-images */
+.scroll-content{
+    position: relative;
+}
+.scroll-images{
+    display: grid;
+    grid-template-columns: repeat(6,1fr);
+    height: 120px;
+   
+
+}
+.scroll-images img{
+    height: 120px;
+    padding: 10px;
+}
+
+.prev1 , .next1{
+    position: absolute;
+    top: 50%;
+    background:#888888;
+    color: #fff;
+    color:var(--subColor);
+    text-align: center;
+    border: 2px solid #888888;
+         transition: transform 0.2s  opacity 0.2s visibility 0.2s ;
+    
+    
+    }
+    .prev1 i , .next1 i{
+            font-size: 15px;
+            font-weight: lighter;
+        text-align: center;
+        padding: 10px;
+         color: #fff;
+    }
+.prev1 {
+    left:0;
+}
+.next1{
+    right:0;
+}
+/*  */
+.prev1:hover , .next1:hover{
+ border: 1px solid var(--subColor);
+    opacity: 1;
+    background: var(--mainColor);
+}
+
+/* footer */
+footer{
+ background:#000000;
+    color: #888888;
+}
+.footer-section{
+    display: flex;
+    padding: 100px 0;
+    margin-top: 50px;
+    justify-content:space-between;
+    /* flex-direction:row; */
+    /* flex-grow: 4; */
+
+}
+.logo-in-footer{
+    flex: 2;
+    padding-left: 50px;
+    padding-right: 40px;
+}
+
+.logo-in-footer p{
+padding: 40px 0;
+letter-spacing: 1px;
+text-transform: capitalize;
+line-height: 30px;
+}
+.logo-in-footer a{
+    
+    display: inline-block;
+    width: 140px;
+    height: 45px;
+}
+.logo-in-footer a:nth-child(2) {
+    margin-left: 5px;
+}
+.logo-in-footer a img{
+    width: 140px;
+    height: 45px;
+}
+.information{
+    flex: 1;
+}
+.footer-list li ,.My-Account .Account-list  li{ 
+    margin-top: 20px ;
+}
+
+ .footer-list li a ,.My-Account .Account-list li a{
+    color: #888888;
+    text-transform: capitalize;
+        transition: transform 0.4s;
+        display: block;
+
+}
+ .footer-list li a:hover{
+    color: #fff;
+        transform: scale(1.02);
+
+}
+.information h2 ,.My-Account h2 ,.Subscribe h2{
+    margin-bottom: 40px;
+    color: #fff;
+    text-transform: capitalize;
+}
+.My-Account{
+    flex: 1;
+}
+.Subscribe{
+    flex: 2;
+    text-align: left;
+}
+.Subscribe form{
+    margin-top: 100px;
+        position: relative;
+
+}
+
+.Subscribe form input{
+    border: none;
+    background: #000000;
+    border-bottom: 1px solid #888888;
+    text-transform: capitalize;
+    width: 70%;
+    height: 50px;
+    color: #fff;
+}
+
+.Subscribe form button{
+    background: none;
+    border: none;
+    font-size: 25px;
+    position: absolute;
+    top:10px;
+    left: 60%;
+    color: #fff
+}
+
+.Subscribe form button:hover{
+    color:var(--mainColor);
+}
+ .Subscribe .media-list{
+    margin-top: 30px;
+
+ }
+ .Subscribe .media-list li{
+    display: inline-block;
+    padding-left: 20px;
+    font-size: 25px;
+}
+ .Subscribe .media-list li a:hover{
+    color: #fff;
+ }
+.bottom-footer{
+display: flex;
+border-top: 1px solid #888888;
+padding: 20px 80px;
+}
+.bottom-footer p{
+flex: 1;
+}
+
+.bottom-footer .pay-images{
+    flex: 1;
+    text-align: end;
+    
+}
+.bottom-footer .pay-images img{
+    filter: grayscale(100%);
+            transition: transform 0.4s;
+
+    
+}
+.bottom-footer .pay-images img:hover{
+filter: none;
+ transform: scale(1.05);
+}
+
+
+
+
+
+
+
+
+
+
+
